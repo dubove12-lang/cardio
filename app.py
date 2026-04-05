@@ -113,7 +113,7 @@ def style_live_positions(df: pd.DataFrame):
     cols_to_color = [c for c in ["size", "unrealized_pnl"] if c in df.columns]
 
     for col in cols_to_color:
-        styler = styler.applymap(color_pos_neg, subset=[col])
+        styler = styler.map(color_pos_neg, subset=[col])
 
     fmt = {}
     for col in ["size", "entry_px", "position_value", "unrealized_pnl", "roe", "liq_px", "margin_used"]:
@@ -124,6 +124,7 @@ def style_live_positions(df: pd.DataFrame):
 
     styler = styler.format(fmt)
     return styler
+
 
 # =========================
 # FILLS / PNL / POSITION HISTORY
